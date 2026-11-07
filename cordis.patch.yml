@@ -1,0 +1,6 @@
+- insert:
+    - id: tongji-points
+      name: dsh-tongji-points
+      config:
+        baseUrl: https://agi.tongji.edu.cn
+        weeklyPoints: 1000

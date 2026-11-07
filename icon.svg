@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tongji AI points">
+  <defs>
+    <linearGradient id="tp-icon-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tp-icon-bg)"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="3"/>
+  <rect x="22" y="35" width="5" height="8" rx="2" fill="#ffffff"/>
+  <rect x="30" y="29" width="5" height="14" rx="2" fill="#ffffff"/>
+  <rect x="38" y="23" width="5" height="20" rx="2" fill="#ffffff"/>
+</svg>
