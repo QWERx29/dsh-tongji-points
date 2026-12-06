@@ -29,8 +29,9 @@ window.__ModuleLoader__.load({
       refresh: '立即刷新',
       refreshing: '刷新中…',
       updateToken: '更新令牌',
+      updateAccount: '更新账号',
       setupTitle: '连接同济 AI 平台',
-      setupIntro: '平台控制台需要浏览器登录令牌。令牌只保存在本机 DSH 凭据库，不会显示在界面上。',
+      setupIntro: '使用统一身份认证账号自动续期，或手动粘贴浏览器登录令牌。凭据只保存在本机 DSH 凭据库，不会显示在界面上。',
       step1: '在浏览器打开 agi.tongji.edu.cn 并完成登录。',
       step2: '按 F12 打开开发者工具，切换到 Console。',
       step3: '运行下面的命令，令牌会复制到剪贴板：',
@@ -47,12 +48,56 @@ window.__ModuleLoader__.load({
       saveFailed: '保存失败',
       tokenHint: '令牌通常保存在浏览器的 sessionStorage 中，名称是 access_token。',
       errUnconfigured: '尚未配置登录令牌，点击这里连接同济 AI 平台。',
-      errUnauthorized: '登录令牌已失效，请重新获取并更新。',
+      errUnauthorized: '登录已失效，请使用统一身份认证重新登录，或切换手动令牌重新粘贴。',
       errNetwork: '无法连接 agi.tongji.edu.cn，请检查校园网或 VPN。',
       errNoPlan: '没有找到有效的积分套餐。',
       errOther: '查询失败',
       week: '每周',
       month: '每月',
+      accountTab: '统一身份认证',
+      tokenTab: '手动令牌',
+      usernameLabel: '统一身份认证账号',
+      usernamePlaceholder: '学号 / 工号',
+      passwordLabel: '密码',
+      passwordPlaceholder: '统一身份认证密码',
+      loginAccount: '登录并查询',
+      saveAccount: '保存并登录',
+      loggingIn: '登录中…',
+      logoutAccount: '退出账号',
+      relogin: '重新登录',
+      currentAccount: '当前账号',
+      accountHint: '账号密码只保存在本机 DSH 凭据库，用于在令牌过期时自动重新登录。',
+      accountWarning: '密码会以明文写入本机凭据文件，请只在个人设备上使用。',
+      autoRefreshHint: '令牌过期会自动续期；如触发短信验证，会在这里提示输入验证码。',
+      tokenSwitchHint: '保存手动令牌会关闭账号自动续期。',
+      accountRequired: '请输入统一身份认证账号',
+      passwordRequired: '请输入密码',
+      loginFailed: '登录失败',
+      smsRequired: '需要验证码',
+      smsExpired: '验证码过期',
+      smsTitle: '短信验证',
+      smsIntro: '同济统一身份认证要求二次验证。请输入发送到手机的验证码。',
+      smsCodeLabel: '短信验证码',
+      smsCodePlaceholder: '6 位数字',
+      smsSubmit: '提交验证码',
+      smsResend: '重新发送',
+      smsSentTo: '验证码已发送至',
+      smsSentGeneric: '验证码已发送到你的手机或邮箱。',
+      smsExpires: '剩余有效时间',
+      smsExpiredHint: '验证码已过期，请重新登录。',
+      smsCodeInvalid: '请输入 1–6 位数字验证码',
+      smsCodeFailed: '验证码校验失败',
+      smsResent: '验证码已重新发送',
+      smsSent: '验证码已发送',
+      errSmsRequired: '需要短信验证码才能继续。',
+      errSmsExpired: '短信验证已过期，请重新登录。',
+      errLoginFailed: '统一身份认证登录失败。',
+      errSmsInvalid: '短信验证码不正确或已过期。',
+      authMode: '登录方式',
+      authModeAccount: '统一身份认证',
+      authModeToken: '手动令牌',
+      tokenExpires: '令牌有效期至',
+      retryIn: '秒后可重试',
     }
 
     const en = {
@@ -74,8 +119,9 @@ window.__ModuleLoader__.load({
       refresh: 'Refresh now',
       refreshing: 'Refreshing…',
       updateToken: 'Update token',
+      updateAccount: 'Update account',
       setupTitle: 'Connect Tongji AI platform',
-      setupIntro: 'The console API requires your browser session token. It is stored only in the local DSH credential store and is never shown in the UI.',
+      setupIntro: 'Sign in with your Tongji account for automatic renewal, or paste a browser session token. Credentials stay in the local DSH credential store and are never shown in the UI.',
       step1: 'Open agi.tongji.edu.cn in a browser and sign in.',
       step2: 'Press F12, then open the Console tab.',
       step3: 'Run the command below to copy the token:',
@@ -92,12 +138,56 @@ window.__ModuleLoader__.load({
       saveFailed: 'Could not save',
       tokenHint: 'The token is usually kept in the browser sessionStorage under access_token.',
       errUnconfigured: 'No session token yet. Click to connect the Tongji AI platform.',
-      errUnauthorized: 'The session token expired. Fetch a new one and update it here.',
+      errUnauthorized: 'Sign-in expired. Sign in with Tongji SSO, or switch to a manual token.',
       errNetwork: 'Cannot reach agi.tongji.edu.cn. Check the campus network or VPN.',
       errNoPlan: 'No active points plan was found.',
       errOther: 'Query failed',
       week: 'Weekly',
       month: 'Monthly',
+      accountTab: 'Tongji SSO',
+      tokenTab: 'Manual token',
+      usernameLabel: 'Tongji account',
+      usernamePlaceholder: 'Student or staff ID',
+      passwordLabel: 'Password',
+      passwordPlaceholder: 'Tongji password',
+      loginAccount: 'Sign in and check',
+      saveAccount: 'Save and sign in',
+      loggingIn: 'Signing in…',
+      logoutAccount: 'Sign out',
+      relogin: 'Sign in again',
+      currentAccount: 'Account',
+      accountHint: 'The account and password are stored only in the local DSH credential store and are used to renew the token automatically.',
+      accountWarning: 'The password is written to the local credential file in plain text; use this only on a personal device.',
+      autoRefreshHint: 'Expired tokens renew automatically; if IAM asks for an SMS code, it will be requested here.',
+      tokenSwitchHint: 'Saving a manual token turns off automatic account renewal.',
+      accountRequired: 'Enter your Tongji account',
+      passwordRequired: 'Enter your password',
+      loginFailed: 'Sign-in failed',
+      smsRequired: 'Code required',
+      smsExpired: 'Code expired',
+      smsTitle: 'SMS verification',
+      smsIntro: 'Tongji IAM requires a second factor. Enter the code sent to your phone.',
+      smsCodeLabel: 'SMS code',
+      smsCodePlaceholder: '6 digits',
+      smsSubmit: 'Submit code',
+      smsResend: 'Resend',
+      smsSentTo: 'Code sent to',
+      smsSentGeneric: 'A code was sent to your phone or mailbox.',
+      smsExpires: 'Expires in',
+      smsExpiredHint: 'The code expired. Sign in again.',
+      smsCodeInvalid: 'Enter a 1–6 digit code',
+      smsCodeFailed: 'Code verification failed',
+      smsResent: 'Code resent',
+      smsSent: 'Code sent',
+      errSmsRequired: 'An SMS code is required to continue.',
+      errSmsExpired: 'SMS verification expired. Sign in again.',
+      errLoginFailed: 'Tongji SSO sign-in failed.',
+      errSmsInvalid: 'The SMS code is incorrect or expired.',
+      authMode: 'Sign-in',
+      authModeAccount: 'Tongji SSO',
+      authModeToken: 'Manual token',
+      tokenExpires: 'Token expires',
+      retryIn: 's until retry',
     }
 
     const TOKEN_COMMAND = "copy(sessionStorage.getItem('access_token'))"
@@ -191,6 +281,11 @@ window.__ModuleLoader__.load({
 .tp-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-secondary)}
 .tp-steps{margin:10px 0 14px;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--dsw-alias-label-secondary)}
 .tp-steps code{display:block;margin:6px 0 2px;padding:8px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;word-break:break-all}
+.tp-tabs{display:flex;gap:4px;margin:8px 0 4px;padding:3px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-1)}
+.tp-tab{flex:1;height:28px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer}
+.tp-tab:hover{color:var(--dsw-alias-label-primary)}
+.tp-tab[data-active="true"]{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tp-note.tp-warn{color:var(--dsw-alias-state-warn-primary)}
 .tp-field{display:grid;gap:6px;margin:12px 0 0}
 .tp-field label{font-size:12px;color:var(--dsw-alias-label-secondary)}
 .tp-input{width:100%;height:32px;padding:0 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;box-sizing:border-box}
@@ -219,11 +314,16 @@ window.__ModuleLoader__.load({
     function chipText(data, t) {
       if (!data) return t('loading')
       if (data.ok) return null
+      if (data.challenge) return t('smsRequired')
       switch (data.code) {
         case 'unconfigured': return t('unconfigured')
         case 'unauthorized': return t('unauthorized')
         case 'no-plan': return t('noPlan')
         case 'network': return t('failed')
+        case 'sms-required': return t('smsRequired')
+        case 'sms-expired': return t('smsExpired')
+        case 'login-failed': return t('loginFailed')
+        case 'no-challenge': return t('loginFailed')
         default: return t('failed')
       }
     }
@@ -235,6 +335,10 @@ window.__ModuleLoader__.load({
         case 'unauthorized': return t('errUnauthorized')
         case 'network': return t('errNetwork')
         case 'no-plan': return t('errNoPlan')
+        case 'sms-required': return t('errSmsRequired')
+        case 'sms-expired': return t('errSmsExpired')
+        case 'login-failed': return data.message || t('errLoginFailed')
+        case 'sms-invalid': return data.message || t('errSmsInvalid')
         default: return data.message ? `${t('errOther')}: ${data.message}` : t('errOther')
       }
     }
@@ -245,13 +349,22 @@ window.__ModuleLoader__.load({
       const t = ctx.locale.bind(NS)
       const [state, setState] = useState({ phase: 'loading', data: undefined })
       const [open, setOpen] = useState(false)
+      const [tab, setTab] = useState('account')
       const [editing, setEditing] = useState(false)
+      const [username, setUsername] = useState('')
+      const [password, setPassword] = useState('')
       const [token, setToken] = useState('')
+      const [code, setCode] = useState('')
       const [saving, setSaving] = useState(false)
       const [refreshing, setRefreshing] = useState(false)
       const [formError, setFormError] = useState('')
+      const [notice, setNotice] = useState('')
       const [copied, setCopied] = useState(false)
+      const [now, setNow] = useState(Date.now())
       const inputRef = useRef(null)
+      const usernameRef = useRef(null)
+      const passwordRef = useRef(null)
+      const codeRef = useRef(null)
       const alive = useRef(true)
 
       useEffect(() => () => { alive.current = false }, [])
@@ -290,11 +403,20 @@ window.__ModuleLoader__.load({
       }, [open])
 
       useEffect(() => {
-        if (open && state.data && !state.data.ok) {
-          const id = setTimeout(() => inputRef.current?.focus(), 30)
-          return () => clearTimeout(id)
-        }
-      }, [open, state.data])
+        if (!open) return
+        const id = setInterval(() => setNow(Date.now()), 1000)
+        return () => clearInterval(id)
+      }, [open])
+
+      useEffect(() => {
+        if (!open) return
+        const id = setTimeout(() => {
+          if (codeRef.current) codeRef.current.focus()
+          else if (tab === 'account' && usernameRef.current) usernameRef.current.focus()
+          else inputRef.current?.focus()
+        }, 30)
+        return () => clearTimeout(id)
+      }, [open, tab, editing, state.data?.code])
 
       const data = state.data
       const tone = toneOf(data)
@@ -302,35 +424,40 @@ window.__ModuleLoader__.load({
       const ratio = data?.ok && Number(data.included) > 0
         ? Math.max(0, Math.min(100, (Number(data.used) / Number(data.included)) * 100))
         : 0
+      const authMode = data?.authMode || (data?.username ? 'account' : (configured ? 'token' : 'none'))
+      const hasAccount = authMode === 'account' && Boolean(data?.username)
+      const smsPending = Boolean(data?.challenge) || data?.code === 'sms-required' || data?.code === 'sms-expired'
+      const challenge = data?.challenge
+      const challengeExpiresAt = Number(challenge?.expiresAt) || 0
+      const challengeLeft = challengeExpiresAt > now ? Math.max(0, Math.ceil((challengeExpiresAt - now) / 1000)) : 0
+      const challengeGone = smsPending && (!challenge || challengeExpiresAt <= now)
+      const retryAt = data?.retryAt ? Date.parse(data.retryAt) : 0
+      const retryLeft = retryAt > now ? Math.max(0, Math.ceil((retryAt - now) / 1000)) : 0
 
-      const save = async () => {
-        const value = token.trim()
-        if (value.length < 16) {
-          setFormError(t('saveFailed'))
-          return
-        }
-        setSaving(true)
-        setFormError('')
+      const request = useCallback(async (path, init) => {
+        const response = await fetch(`${API}${path}`, init)
+        const json = await response.json()
+        if (!alive.current) return undefined
+        setState({ phase: 'ready', data: json })
+        return json
+      }, [])
+
+      const saveAccount = async () => {
+        const name = username.trim()
+        if (!name) { setFormError(t('accountRequired')); return }
+        if (!password) { setFormError(t('passwordRequired')); return }
+        setSaving(true); setFormError(''); setNotice('')
         try {
-          const response = await fetch(`${API}/token`, {
+          const json = await request('/account', {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ token: value }),
+            body: JSON.stringify({ username: name, password }),
           })
-          const json = await response.json()
-          if (!alive.current) return
-          if (json?.saved) {
-            setState({ phase: 'ready', data: json })
-            if (json.ok) {
-              setToken('')
-              setEditing(false)
-              setOpen(false)
-            } else {
-              setFormError(json.message || t('saveFailed'))
-            }
-          } else {
-            setFormError(json?.message || t('saveFailed'))
-          }
+          if (!json) return
+          if (json.ok || json.code === 'sms-required') setPassword('')
+          if (json.ok) { setEditing(false); setOpen(false); return }
+          if (json.code === 'sms-required') { setNotice(t('smsSent')); return }
+          setFormError(json.message || t('saveFailed'))
         } catch (error) {
           if (alive.current) setFormError(String(error?.message || error))
         } finally {
@@ -338,15 +465,108 @@ window.__ModuleLoader__.load({
         }
       }
 
-      const clear = async () => {
-        setSaving(true)
-        setFormError('')
+      const saveToken = async () => {
+        const value = token.trim()
+        if (value.length < 16) { setFormError(t('saveFailed')); return }
+        setSaving(true); setFormError(''); setNotice('')
         try {
-          const response = await fetch(`${API}/token`, { method: 'DELETE' })
-          const json = await response.json()
-          if (!alive.current) return
-          setState({ phase: 'ready', data: json })
+          const json = await request('/token', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ token: value }),
+          })
+          if (!json) return
+          if (json.saved && json.ok) {
+            setToken('')
+            setEditing(false)
+            setOpen(false)
+            return
+          }
+          setFormError(json.message || t('saveFailed'))
+        } catch (error) {
+          if (alive.current) setFormError(String(error?.message || error))
+        } finally {
+          if (alive.current) setSaving(false)
+        }
+      }
+
+      const submitCode = async () => {
+        const value = code.trim()
+        if (!/^\d{1,6}$/.test(value)) { setFormError(t('smsCodeInvalid')); return }
+        setSaving(true); setFormError(''); setNotice('')
+        try {
+          const json = await request('/code', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ code: value }),
+          })
+          if (!json) return
+          if (json.ok) {
+            setCode('')
+            setEditing(false)
+            setOpen(false)
+            return
+          }
+          setFormError(json.message || t('smsCodeFailed'))
+        } catch (error) {
+          if (alive.current) setFormError(String(error?.message || error))
+        } finally {
+          if (alive.current) setSaving(false)
+        }
+      }
+
+      const resendCode = async () => {
+        setSaving(true); setFormError(''); setNotice('')
+        try {
+          const json = await request('/code/resend', { method: 'POST' })
+          if (!json) return
+          if (json.code === 'sms-required') setNotice(json.message || t('smsResent'))
+          else setFormError(json.message || t('smsCodeFailed'))
+        } catch (error) {
+          if (alive.current) setFormError(String(error?.message || error))
+        } finally {
+          if (alive.current) setSaving(false)
+        }
+      }
+
+      const relogin = async () => {
+        setSaving(true); setFormError(''); setNotice('')
+        try {
+          const json = await request('/login', { method: 'POST' })
+          if (!json) return
+          if (json.ok) { setEditing(false); setOpen(false); return }
+          if (json.code === 'sms-required') { setNotice(t('smsSent')); return }
+          setFormError(json.message || t('loginFailed'))
+        } catch (error) {
+          if (alive.current) setFormError(String(error?.message || error))
+        } finally {
+          if (alive.current) setSaving(false)
+        }
+      }
+
+      const clearAccount = async () => {
+        setSaving(true); setFormError(''); setNotice('')
+        try {
+          const json = await request('/account', { method: 'DELETE' })
+          if (!json) return
+          setUsername(''); setPassword(''); setCode(''); setToken('')
+          if (json.ok) { setEditing(false); setOpen(false); return }
+          setNotice(json.message || '')
+        } catch (error) {
+          if (alive.current) setFormError(String(error?.message || error))
+        } finally {
+          if (alive.current) setSaving(false)
+        }
+      }
+
+      const clearToken = async () => {
+        setSaving(true); setFormError(''); setNotice('')
+        try {
+          const json = await request('/token', { method: 'DELETE' })
+          if (!json) return
           setToken('')
+          if (json.ok) { setEditing(false); setOpen(false); return }
+          setNotice(json.message || '')
         } catch (error) {
           if (alive.current) setFormError(String(error?.message || error))
         } finally {
@@ -366,10 +586,198 @@ window.__ModuleLoader__.load({
 
       const openModal = () => {
         setFormError('')
+        setNotice('')
         setEditing(false)
+        setCode('')
+        setNow(Date.now())
+        setTab(data?.authMode === 'token' && data?.code !== 'unauthorized' ? 'token' : 'account')
+        setUsername(data?.username || '')
         setOpen(true)
-        if (configured) load(true)
+        // Always re-check when the panel opens. A stale "not connected" chip
+        // must not hide a token that was saved after the last poll.
+        load(true)
       }
+
+      const updateCredential = () => {
+        setFormError('')
+        setNotice('')
+        setToken('')
+        setPassword('')
+        setTab(authMode === 'token' ? 'token' : 'account')
+        setEditing(true)
+      }
+
+      const openSiteLink = h('a', {
+        className: 'tp-link',
+        href: 'https://agi.tongji.edu.cn/system/my-subscriptions',
+        target: '_blank',
+        rel: 'noreferrer noopener',
+      }, t('openSite'))
+
+      const accountForm = h(React.Fragment, null,
+        h('div', { className: 'tp-field' },
+          h('label', { htmlFor: 'tp-username' }, t('usernameLabel')),
+          h('input', {
+            id: 'tp-username',
+            ref: usernameRef,
+            className: 'tp-input',
+            type: 'text',
+            autoComplete: 'username',
+            spellCheck: false,
+            placeholder: t('usernamePlaceholder'),
+            value: username,
+            onChange: event => setUsername(event.target.value),
+            onKeyDown: event => { if (event.key === 'Enter' && !saving) saveAccount() },
+          }),
+        ),
+        h('div', { className: 'tp-field' },
+          h('label', { htmlFor: 'tp-password' }, t('passwordLabel')),
+          h('input', {
+            id: 'tp-password',
+            ref: passwordRef,
+            className: 'tp-input',
+            type: 'password',
+            autoComplete: 'off',
+            placeholder: t('passwordPlaceholder'),
+            value: password,
+            onChange: event => setPassword(event.target.value),
+            onKeyDown: event => { if (event.key === 'Enter' && !saving) saveAccount() },
+          }),
+        ),
+        h('p', { className: 'tp-note' }, t('accountHint')),
+        h('p', { className: 'tp-note tp-warn' }, t('accountWarning')),
+        h('div', { className: 'tp-actions' },
+          h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            'data-kind': 'primary',
+            disabled: saving,
+            onClick: saveAccount,
+          }, saving ? t('loggingIn') : (hasAccount ? t('saveAccount') : t('loginAccount'))),
+          hasAccount ? h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            disabled: saving || retryLeft > 0,
+            onClick: relogin,
+          }, retryLeft > 0 ? `${t('relogin')} (${retryLeft}${t('retryIn')})` : t('relogin')) : null,
+          hasAccount ? h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            'data-kind': 'danger',
+            disabled: saving,
+            onClick: clearAccount,
+          }, t('logoutAccount')) : null,
+        ),
+      )
+
+      const tokenForm = h(React.Fragment, null,
+        h('ol', { className: 'tp-steps' },
+          h('li', null, t('step1')),
+          h('li', null, t('step2')),
+          h('li', null,
+            t('step3'),
+            h('code', null, TOKEN_COMMAND),
+            h('button', { type: 'button', className: 'tp-btn', onClick: copyCommand }, copied ? t('copied') : t('copy')),
+          ),
+          h('li', null, t('step4')),
+        ),
+        h('div', { className: 'tp-field' },
+          h('label', { htmlFor: 'tp-token' }, t('tokenLabel')),
+          h('input', {
+            id: 'tp-token',
+            ref: inputRef,
+            className: 'tp-input',
+            type: 'password',
+            autoComplete: 'off',
+            spellCheck: false,
+            placeholder: t('tokenPlaceholder'),
+            value: token,
+            onChange: event => setToken(event.target.value),
+            onKeyDown: event => { if (event.key === 'Enter' && !saving) saveToken() },
+          }),
+          h('p', { className: 'tp-note' }, t('tokenHint')),
+          h('p', { className: 'tp-note' }, t('tokenSwitchHint')),
+        ),
+        h('div', { className: 'tp-actions' },
+          h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            'data-kind': 'primary',
+            disabled: saving || token.trim().length < 16,
+            onClick: saveToken,
+          }, saving ? t('saving') : t('save')),
+          configured ? h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            'data-kind': 'danger',
+            disabled: saving,
+            onClick: clearToken,
+          }, t('clear')) : null,
+        ),
+      )
+
+      const smsForm = h(React.Fragment, null,
+        h('p', { className: 'tp-note' },
+          challenge?.mobile ? `${t('smsSentTo')} ${challenge.mobile}` : (challenge?.email ? `${t('smsSentTo')} ${challenge.email}` : t('smsSentGeneric')),
+        ),
+        challengeGone
+          ? h('p', { className: 'tp-error' }, t('smsExpiredHint'))
+          : h('p', { className: 'tp-note' }, `${t('smsExpires')} ${challengeLeft}s`),
+        h('div', { className: 'tp-field' },
+          h('label', { htmlFor: 'tp-code' }, t('smsCodeLabel')),
+          h('input', {
+            id: 'tp-code',
+            ref: codeRef,
+            className: 'tp-input',
+            type: 'text',
+            inputMode: 'numeric',
+            autoComplete: 'one-time-code',
+            maxLength: 6,
+            placeholder: t('smsCodePlaceholder'),
+            value: code,
+            onChange: event => setCode(event.target.value.replace(/\D/g, '').slice(0, 6)),
+            onKeyDown: event => { if (event.key === 'Enter' && !saving) submitCode() },
+          }),
+        ),
+        h('div', { className: 'tp-actions' },
+          h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            'data-kind': 'primary',
+            disabled: saving || challengeGone || code.trim().length === 0,
+            onClick: submitCode,
+          }, saving ? t('saving') : t('smsSubmit')),
+          h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            disabled: saving || challengeGone || (challenge?.sentAt && now - challenge.sentAt < 60_000),
+            onClick: resendCode,
+          }, t('smsResend')),
+          h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            disabled: saving,
+            onClick: relogin,
+          }, t('relogin')),
+        ),
+        hasAccount ? h('p', { className: 'tp-note' }, `${t('currentAccount')}: ${data.username}`) : null,
+        hasAccount ? h('div', { className: 'tp-actions' },
+          h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            disabled: saving,
+            onClick: updateCredential,
+          }, t('updateAccount')),
+          h('button', {
+            type: 'button',
+            className: 'tp-btn',
+            'data-kind': 'danger',
+            disabled: saving,
+            onClick: clearAccount,
+          }, t('logoutAccount')),
+        ) : null,
+        h('div', { className: 'tp-actions' }, openSiteLink),
+      )
 
       const chipLabel = data?.ok
         ? h(React.Fragment, null,
@@ -383,6 +791,9 @@ window.__ModuleLoader__.load({
         ? `${data.planName || t('plan')} · ${t('used')} ${formatNumber(data.used)} / ${formatNumber(data.included)} · ${t('resetAt')} ${formatReset(data.resetAt, locale)}`
         : describeError(data, t)
 
+      const modalTitle = data?.ok ? t('title') : (smsPending && !editing ? t('smsTitle') : t('setupTitle'))
+      const modalSubtitle = data?.ok ? t('subtitle') : (smsPending && !editing ? t('smsIntro') : t('setupIntro'))
+
       const modal = !open ? null : h('div', {
         className: 'tp-overlay',
         onMouseDown: event => { if (event.target === event.currentTarget) setOpen(false) },
@@ -395,8 +806,8 @@ window.__ModuleLoader__.load({
       },
       h('div', { className: 'tp-head' },
         h('div', null,
-          h('h3', { id: 'tp-title' }, data?.ok ? t('title') : t('setupTitle')),
-          h('p', { className: 'tp-sub' }, data?.ok ? t('subtitle') : t('setupIntro')),
+          h('h3', { id: 'tp-title' }, modalTitle),
+          h('p', { className: 'tp-sub' }, modalSubtitle),
         ),
         h('button', { type: 'button', className: 'tp-x', 'aria-label': t('close'), onClick: () => setOpen(false) }, '×'),
       ),
@@ -413,6 +824,13 @@ window.__ModuleLoader__.load({
               h('div', { className: 'tp-row' }, h('dt', null, t('used')), h('dd', null, `${formatNumber(data.used)} / ${formatNumber(data.included)}`)),
               h('div', { className: 'tp-row' }, h('dt', null, t('resetAt')), h('dd', null, `${data.cycle === 'week' ? t('week') : t('month')} · ${formatReset(data.resetAt, locale)}`)),
               h('div', { className: 'tp-row' }, h('dt', null, t('updatedAt')), h('dd', null, formatTime(data.fetchedAt, locale))),
+              data.tokenExpiresAt
+                ? h('div', { className: 'tp-row' }, h('dt', null, t('tokenExpires')), h('dd', null, formatReset(data.tokenExpiresAt, locale)))
+                : null,
+              h('div', { className: 'tp-row' },
+                h('dt', null, t('authMode')),
+                h('dd', null, hasAccount ? `${t('authModeAccount')} · ${data.username}` : t('authModeToken')),
+              ),
             ),
             h('div', { className: 'tp-actions' },
               h('button', {
@@ -426,79 +844,66 @@ window.__ModuleLoader__.load({
                 type: 'button',
                 className: 'tp-btn',
                 disabled: saving,
-                onClick: () => { setFormError(''); setToken(''); setEditing(true) },
-              }, t('updateToken')),
-              h('a', {
-                className: 'tp-link',
-                href: 'https://agi.tongji.edu.cn/system/my-subscriptions',
-                target: '_blank',
-                rel: 'noreferrer noopener',
-              }, t('openSite')),
+                onClick: updateCredential,
+              }, hasAccount ? t('updateAccount') : t('updateToken')),
+              hasAccount ? h('button', {
+                type: 'button',
+                className: 'tp-btn',
+                'data-kind': 'danger',
+                disabled: saving,
+                onClick: clearAccount,
+              }, t('logoutAccount')) : null,
+              openSiteLink,
             ),
-            token !== '' || formError || editing
+            hasAccount ? h('p', { className: 'tp-note' }, t('autoRefreshHint')) : null,
+            editing
               ? h(React.Fragment, null,
-                h('div', { className: 'tp-field' },
-                  h('label', { htmlFor: 'tp-token' }, t('tokenLabel')),
-                  h('input', {
-                    id: 'tp-token',
-                    ref: inputRef,
-                    className: 'tp-input',
-                    type: 'password',
-                    autoComplete: 'off',
-                    spellCheck: false,
-                    placeholder: t('tokenPlaceholder'),
-                    value: token,
-                    onChange: event => setToken(event.target.value),
-                    onKeyDown: event => { if (event.key === 'Enter' && !saving) save() },
-                  }),
+                h('div', { className: 'tp-tabs' },
+                  h('button', {
+                    type: 'button',
+                    className: 'tp-tab',
+                    'data-active': tab === 'account' ? 'true' : 'false',
+                    onClick: () => { setTab('account'); setFormError('') },
+                  }, t('accountTab')),
+                  h('button', {
+                    type: 'button',
+                    className: 'tp-tab',
+                    'data-active': tab === 'token' ? 'true' : 'false',
+                    onClick: () => { setTab('token'); setFormError('') },
+                  }, t('tokenTab')),
                 ),
-                h('div', { className: 'tp-actions' },
-                  h('button', { type: 'button', className: 'tp-btn', 'data-kind': 'primary', disabled: saving, onClick: save }, saving ? t('saving') : t('save')),
-                  h('button', { type: 'button', className: 'tp-btn', 'data-kind': 'danger', disabled: saving, onClick: clear }, t('clear')),
-                ),
+                tab === 'account' ? accountForm : tokenForm,
                 formError ? h('p', { className: 'tp-error' }, formError) : null,
+                notice ? h('p', { className: 'tp-ok' }, notice) : null,
               )
               : null,
+            !editing && formError ? h('p', { className: 'tp-error' }, formError) : null,
+            !editing && notice ? h('p', { className: 'tp-ok' }, notice) : null,
           )
           : h(React.Fragment, null,
-            h('ol', { className: 'tp-steps' },
-              h('li', null, t('step1')),
-              h('li', null, t('step2')),
-              h('li', null,
-                t('step3'),
-                h('code', null, TOKEN_COMMAND),
-                h('button', { type: 'button', className: 'tp-btn', onClick: copyCommand }, copied ? t('copied') : t('copy')),
+            smsPending && !editing
+              ? smsForm
+              : h(React.Fragment, null,
+                h('div', { className: 'tp-tabs' },
+                  h('button', {
+                    type: 'button',
+                    className: 'tp-tab',
+                    'data-active': tab === 'account' ? 'true' : 'false',
+                    onClick: () => { setTab('account'); setFormError('') },
+                  }, t('accountTab')),
+                  h('button', {
+                    type: 'button',
+                    className: 'tp-tab',
+                    'data-active': tab === 'token' ? 'true' : 'false',
+                    onClick: () => { setTab('token'); setFormError('') },
+                  }, t('tokenTab')),
+                ),
+                tab === 'account' ? accountForm : tokenForm,
+                h('div', { className: 'tp-actions' }, openSiteLink),
               ),
-              h('li', null, t('step4')),
-            ),
-            h('div', { className: 'tp-field' },
-              h('label', { htmlFor: 'tp-token' }, t('tokenLabel')),
-              h('input', {
-                id: 'tp-token',
-                ref: inputRef,
-                className: 'tp-input',
-                type: 'password',
-                autoComplete: 'off',
-                spellCheck: false,
-                placeholder: t('tokenPlaceholder'),
-                value: token,
-                onChange: event => setToken(event.target.value),
-                onKeyDown: event => { if (event.key === 'Enter' && !saving) save() },
-              }),
-              h('p', { className: 'tp-note' }, t('tokenHint')),
-            ),
-            h('div', { className: 'tp-actions' },
-              h('button', { type: 'button', className: 'tp-btn', 'data-kind': 'primary', disabled: saving || token.trim().length < 16, onClick: save }, saving ? t('saving') : t('save')),
-              configured ? h('button', { type: 'button', className: 'tp-btn', 'data-kind': 'danger', disabled: saving, onClick: clear }, t('clear')) : null,
-              h('a', {
-                className: 'tp-link',
-                href: 'https://agi.tongji.edu.cn/system/my-subscriptions',
-                target: '_blank',
-                rel: 'noreferrer noopener',
-              }, t('openSite')),
-            ),
-            data ? h('p', { className: 'tp-error' }, describeError(data, t)) : null,
+            data && !smsPending ? h('p', { className: 'tp-error' }, describeError(data, t)) : null,
             formError ? h('p', { className: 'tp-error' }, formError) : null,
+            notice ? h('p', { className: 'tp-ok' }, notice) : null,
           ),
       ),
       ),

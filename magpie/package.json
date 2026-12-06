@@ -1,0 +1,38 @@
+{
+  "name": "opencode-tongji-auth",
+  "version": "0.1.0",
+  "description": "Tongji AI platform (agi.tongji.edu.cn) provider for magpie: unified-identity sign-in, the platform's live model list, and the weekly points window.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./server": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "README.md",
+    "icon.svg"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "tongji",
+    "deepseek-harness",
+    "provider"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "magpie": {
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRvbmdqaSBBSSBwb2ludHMiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0cC1pY29uLWJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwZTc0OTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSJ1cmwoI3RwLWljb24tYmcpIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuOTIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjIyIiB5PSIzNSIgd2lkdGg9IjUiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIzMCIgeT0iMjkiIHdpZHRoPSI1IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIvPgogIDxyZWN0IHg9IjM4IiB5PSIyMyIgd2lkdGg9IjUiIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=",
+    "name": "同济 AI 平台",
+    "summary": {
+      "en": "The Tongji AI platform as a provider: sign in with the Tongji unified identity, use its models, and see the weekly points window on the account card.",
+      "zh": "把同济 AI 平台接入 magpie：用同济统一身份认证登录，使用平台模型，并在账户卡片上看到每周积分窗口。"
+    },
+    "maxConcurrency": 4
+  }
+}

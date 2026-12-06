@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Tongji AI Points",
-    "description": "Shows the weekly points balance, usage and next reset (Monday 18:00 Beijing time) for agi.tongji.edu.cn below the composer."
+    "description": "Shows the weekly points balance, usage and next reset (Monday 18:00 Beijing time) for agi.tongji.edu.cn below the composer. Tongji SSO sign-in renews expired tokens automatically."
   }
 }
