@@ -98,6 +98,7 @@ export function loginRoutes({ token = makeJwt({ sub: 'student-1' }), password = 
 /** The platform routes the points reader calls. */
 export function pointsRoutes({
   token,
+  apiKey,
   plans = [
     {
       id: 7,
@@ -116,6 +117,8 @@ export function pointsRoutes({
   },
   models = ['DeepSeek-V4.1-Flash', 'Qwen3-Embedding'],
 } = {}) {
+  const bearer = value => `Bearer ${value}`
+  const modelKeys = [token, apiKey].filter(Boolean).map(bearer)
   return {
     'GET /api/v1/billing/overview': ({ init }) => {
       if (init.headers?.authorization !== `Bearer ${token}`) {
@@ -136,7 +139,7 @@ export function pointsRoutes({
       return jsonResponse({ code: 200, data: usage })
     },
     'GET /v1/models': ({ init }) => {
-      if (init.headers?.authorization !== `Bearer ${token}`) {
+      if (!modelKeys.includes(init.headers?.authorization)) {
         return jsonResponse({ error: { message: 'unauthorized' } }, { status: 401 })
       }
       return jsonResponse({ object: 'list', data: models.map(id => ({ id, object: 'model' })) })

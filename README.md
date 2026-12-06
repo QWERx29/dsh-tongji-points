@@ -84,10 +84,11 @@ node test/verify.mjs
 
 - 模型请求用 `sk-...` 推理密钥；统一身份认证（或粘贴控制台令牌）只用来查积分，令牌到期自动续期
 - 平台模型以 `tongji/<模型 id>` 的形式给所有 agent 使用
+- 每个模型带积分计费，按 1 积分 = $0.001 折算成 magpie 的 `cost`，可用于 `cheap` / `free-cheap` 路由
 - 套餐积分报成账户的「本周积分」用量窗口，显示在账户卡片、`magpie quota` 和 `GET /v1/magpie/quotas`
 
 ```sh
 magpie plugin add ./magpie
 ```
 
-登录方式、配置项和限制见 [magpie/README.md](magpie/README.md)；测试用 `node magpie/test/run.mjs`（44 项，全部本地 mock，不联网）。DSH 侧插件与 Magpie 插件各自独立，互不影响。
+登录方式、配置项和限制见 [magpie/README.md](magpie/README.md)；测试用 `node magpie/test/run.mjs`（54 项，全部本地 mock，不联网）。DSH 侧插件与 Magpie 插件各自独立，互不影响。

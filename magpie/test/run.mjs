@@ -6,4 +6,5 @@
  */
 import './iam.test.mjs'
 import './tongji.test.mjs'
+import './pricing.test.mjs'
 import './plugin.test.mjs'

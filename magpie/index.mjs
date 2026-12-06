@@ -21,6 +21,7 @@
 
 import { createIamClient, jwtExpiry, maskContact } from './lib/iam.mjs'
 import { createPointsClient, nextWeeklyReset } from './lib/tongji.mjs'
+import { DEFAULT_USD_PER_POINT, pointsForModel, usdCost } from './pricing.mjs'
 
 const PROVIDER = 'tongji'
 const DEFAULT_BASE_URL = 'https://agi.tongji.edu.cn'
@@ -148,6 +149,9 @@ export const TongjiAuthPlugin = async (input = {}, options = {}) => {
   const apiPrefix = normalizePrefix(config.apiPrefix || DEFAULT_API_PREFIX)
   const weeklyPoints = positiveNumber(config.weeklyPoints, DEFAULT_WEEKLY_POINTS)
   const tokensPerPoint = positiveNumber(config.tokensPerPoint, DEFAULT_TOKENS_PER_POINT)
+  const usdPerPoint = positiveNumber(config.usdPerPoint, DEFAULT_USD_PER_POINT)
+  const pricingOverrides = config.pricing && typeof config.pricing === 'object' ? config.pricing : undefined
+  const basePointsPerMillion = 1_000_000 / tokensPerPoint
   const fetchImpl = typeof config.fetchImpl === 'function' ? config.fetchImpl : undefined
 
   const apiOrigin = new URL(baseUrl).origin
@@ -239,6 +243,17 @@ export const TongjiAuthPlugin = async (input = {}, options = {}) => {
     }
   }
 
+  /**
+   * One model as magpie reads it: its name, and what it costs in US$ per
+   * million tokens, converted from the points table. `cheap` and
+   * `free-cheap` routing sort by that price.
+   */
+  function pricedModel(id, known) {
+    const base = known ?? MODELS[id] ?? { name: id, tool_call: true }
+    const points = pointsForModel(id, { basePointsPerMillion, overrides: pricingOverrides })
+    return { ...base, id, name: base.name ?? id, cost: usdCost(points, usdPerPoint) }
+  }
+
   const hooks = {
     config: async (cfg) => {
       cfg.provider ??= {}
@@ -246,7 +261,7 @@ export const TongjiAuthPlugin = async (input = {}, options = {}) => {
         name: '同济 AI 平台',
         npm: '@ai-sdk/openai-compatible',
         api: `${baseUrl}/v1`,
-        models: MODELS,
+        models: Object.fromEntries(Object.keys(MODELS).map(id => [id, pricedModel(id)])),
       }
     },
 
@@ -414,9 +429,7 @@ export const TongjiAuthPlugin = async (input = {}, options = {}) => {
             .map(model => (typeof model?.id === 'string' ? model.id : ''))
             .filter(id => id !== '' && !/embedding|rerank/i.test(id))
           if (ids.length === 0) return fallback(known, '平台没有返回可用的对话模型')
-          return Object.fromEntries(
-            ids.map(id => [id, { ...(known?.[id] ?? { name: id, tool_call: true }), id, name: known?.[id]?.name ?? id }]),
-          )
+          return Object.fromEntries(ids.map(id => [id, pricedModel(id, known?.[id])]))
         } catch (error) {
           return fallback(known, `无法读取模型列表：${messageOf(error)}`)
         }
@@ -445,6 +458,8 @@ export const _internal = {
   tokenOf,
   apiKeyOf,
   nextWeeklyReset,
+  pointsForModel,
+  usdCost,
   PROVIDER,
   MODELS,
 }

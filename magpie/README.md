@@ -73,6 +73,41 @@ copy(sessionStorage.getItem('access_token'))
 
 数据来源：`GET /api/v1/billing/overview`、`GET /api/v1/my-coding-plans`、`GET /api/v1/my-coding-plans/{id}/usage`。读到的结果缓存 60 秒，magpie 定期刷新用量时不会反复打平台。
 
+## 计费
+
+Magpie 按「美元 / 百万 token」比较模型价格，`cheap` 和 `free-cheap` 路由就按这个排序。平台按积分计费，所以插件把每个模型的积分价换算成 magpie 的 `cost`：
+
+- 换算：**1 积分 = 0.001 美元**（`usdPerPoint`）
+- 未列出的模型按基准价：**10 积分 / 百万 token**（1 积分 / 100k token，随 `tokensPerPoint` 变）
+- 每个模型写三项：输入、输入（缓存命中）、输出，单位都是积分 / 百万 token
+
+[计价页](https://agi.tongji.edu.cn)上的数字直接抄进 [pricing.mjs](pricing.mjs) 的 `POINTS_PER_MILLION`：
+
+```js
+export const POINTS_PER_MILLION = {
+  // 输入 / 输入（缓存命中）/ 输出，积分 / 百万 tokens
+  'GLM-5.3-Flash': { input: 16, cacheRead: 4.6, output: 56 },
+  'Qwen3.8-Flash-Next': { input: 16, cacheRead: 1.6, output: 54 },
+  'DeepSeek-V4.1-Flash': { input: 20, cacheRead: 0.4, output: 80 },
+  'MiniMax-M3.1-Flash': { input: 20, cacheRead: 2, output: 80 },
+  'MiMo-V2.6-Flash': { input: 20, cacheRead: 0.4, output: 40 },
+  'MiMo-V2.6-Pro': { input: 60, cacheRead: 0.5, output: 120 },
+  'Qwen3.8-27B': { input: 60, cacheRead: 6, output: 240 },
+  'GLM-5.3': { input: 160, cacheRead: 40, output: 560 },
+  'Kimi-K3.1-Pro': { input: 260, cacheRead: 26, output: 1360 },
+}
+```
+
+比如 DeepSeek-V4.1-Flash 对应到 magpie 的 `cost` 就是 `{ input: 0.02, cache_read: 0.0004, output: 0.08 }`（美元 / 百万 token）。缓存命中的那一项写成 `cache_read`，magpie 排序时会在价格相同时按它打破平手。
+
+`input` / `cacheRead` 不写时跟随 `input` 或基准价；`output` 不写时跟随 `input`。也可以不改代码，用插件选项临时覆盖：
+
+```sh
+magpie plugin options tongji '{"pricing": {"GLM-5.3": {"rate": 2}}}'
+```
+
+`rate` 是基准的倍数（2 倍 = 20 积分 / 百万 token）；`input` / `cacheRead` / `output` 是直接给的积分单价。选项优先于代码里的表。
+
 ## 配置
 
 ```sh
@@ -84,7 +119,9 @@ magpie plugin options tongji '{"weeklyPoints": 1000}'
 | `baseUrl` | `https://agi.tongji.edu.cn` | 平台地址；密码登录只对该官方地址开放 |
 | `apiPrefix` | `/api/v1` | 控制台接口前缀 |
 | `weeklyPoints` | `1000` | 接口未返回额度时的兜底值 |
-| `tokensPerPoint` | `100000` | 接口未返回换算率时的兜底值 |
+| `tokensPerPoint` | `100000` | 多少 token 花 1 积分；决定基准价 |
+| `usdPerPoint` | `0.001` | 1 积分折多少美元，决定 `cost` 的量纲 |
+| `pricing` | 空 | 按模型的积分价覆盖，格式见「计费」 |
 
 ## 测试
 
@@ -92,7 +129,7 @@ magpie plugin options tongji '{"weeklyPoints": 1000}'
 node test/run.mjs
 ```
 
-44 项检查，全部跑在本地 mock 上，不联网：IAM 流程（含错误密码、短信验证码、伪造登录表单、静默续期）、积分查询与兜底、插件各 hook 的返回结构、magpie 的包解析约定。真实 IAM 的首次登录仍建议手动确认一次。
+54 项检查，全部跑在本地 mock 上，不联网：IAM 流程（含错误密码、短信验证码、伪造登录表单、静默续期）、积分查询与兜底、计费换算（输入 / 缓存命中 / 输出）、插件各 hook 的返回结构、magpie 的包解析约定。真实 IAM 的首次登录仍建议手动确认一次。
 
 ## 限制
 

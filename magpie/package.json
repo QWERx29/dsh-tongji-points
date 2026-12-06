@@ -10,6 +10,7 @@
   },
   "files": [
     "index.mjs",
+    "pricing.mjs",
     "lib",
     "README.md",
     "icon.svg"

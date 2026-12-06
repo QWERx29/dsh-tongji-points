@@ -20,7 +20,7 @@ const SAVED = {
 function routerFor(overrides = {}) {
   return createRouter({
     ...loginRoutes({ token: TOKEN }),
-    ...pointsRoutes({ token: TOKEN }),
+    ...pointsRoutes({ token: TOKEN, apiKey: 'sk-inference-key' }),
     ...overrides,
   })
 }
@@ -48,6 +48,48 @@ test('config declares the tongji provider and leaves an existing one alone', asy
   const existing = { provider: { tongji: { name: 'Tongji', api: 'https://example.test/v1', models: {} } } }
   await hooks.config(existing)
   assert.equal(existing.provider.tongji.name, 'Tongji', 'a provider the user already configured wins')
+})
+
+test('models carry their points bill as magpie cost', async () => {
+  const { hooks } = await makePlugin()
+  const cfg = {}
+  await hooks.config(cfg)
+  // DeepSeek-V4.1-Flash: 20 in, 0.4 cache read, 80 out per million, at US$0.001 a point.
+  assert.deepEqual(cfg.provider.tongji.models['DeepSeek-V4.1-Flash'].cost, {
+    input: 0.02,
+    output: 0.08,
+    cache_read: 0.0004,
+  })
+  assert.equal(cfg.provider.tongji.models['DeepSeek-V4.1-Flash'].tool_call, true)
+})
+
+test('the pricing option sets a model own points or a multiple of the base', async () => {
+  const { hooks } = await makePlugin({
+    plugin: {
+      pricing: {
+        'GLM-5.3': { input: 20, output: 40 },
+        'Kimi-K3.1-Pro': { rate: 3 },
+      },
+    },
+  })
+  const cfg = {}
+  await hooks.config(cfg)
+  const models = cfg.provider.tongji.models
+  assert.deepEqual(models['GLM-5.3'].cost, { input: 0.02, output: 0.04, cache_read: 0.02 })
+  assert.deepEqual(models['Kimi-K3.1-Pro'].cost, { input: 0.03, output: 0.03, cache_read: 0.03 })
+  assert.deepEqual(models['DeepSeek-V4.1-Flash'].cost, { input: 0.02, output: 0.08, cache_read: 0.0004 })
+})
+
+test('usdPerPoint scales every price', async () => {
+  const { hooks } = await makePlugin({ plugin: { usdPerPoint: 0.002 } })
+  const cfg = {}
+  await hooks.config(cfg)
+  // 20 points in, 0.4 cache read, 80 out at US$0.002 a point.
+  assert.deepEqual(cfg.provider.tongji.models['DeepSeek-V4.1-Flash'].cost, {
+    input: 0.04,
+    output: 0.16,
+    cache_read: 0.0008,
+  })
 })
 
 test('the unified-identity sign-in stores the JWT and the inference key', async () => {
@@ -173,6 +215,7 @@ test('the models hook uses the live list and drops embeddings', async () => {
   const models = await hooks.provider.models(provider, { auth: SAVED })
   assert.deepEqual(Object.keys(models).sort(), ['DeepSeek-V4.1-Flash'])
   assert.equal(models['DeepSeek-V4.1-Flash'].tool_call, true)
+  assert.deepEqual(models['DeepSeek-V4.1-Flash'].cost, { input: 0.02, output: 0.08, cache_read: 0.0004 })
 })
 
 test('the models hook keeps the last list when the platform fails', async () => {
